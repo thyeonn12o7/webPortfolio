@@ -1,12 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  body {
-    @apply bg-background text-secondary antialiased;
-  }
-}
+@import "tailwindcss";
 
 /* CRT Overlay Effect */
 .crt-overlay {
@@ -78,19 +70,24 @@
 
 /* Typography Utilities */
 .text-h1 {
-  @apply text-4xl font-bold;
+  font-size: 2.25rem;
+  font-weight: 700;
 }
 
 .text-h2 {
-  @apply text-2xl font-semibold;
+  font-size: 1.5rem;
+  font-weight: 600;
 }
 
 .text-body {
-  @apply text-base font-normal;
+  font-size: 1rem;
+  font-weight: 400;
 }
 
 .text-caption {
-  @apply text-sm font-medium text-slate-500;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #64748b;
 }
 
 /* Custom Scrollbar */
