@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Developer World | Intro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#00b9d1",
+              "secondary": "#FF00FF",
+              "background-light": "#f5f5f5",
+              "background-dark": "#0a0c0c",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .crt-overlay {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(0, 0, 0, 0) 100%);
+            opacity: 0.1;
+            position: absolute;
+            bottom: 100%;
+            animation: scanlineMove 8s linear infinite;
+        }
+        @keyframes scanlineMove {
+            0% { bottom: 100%; }
+            100% { bottom: -100px; }
+        }
+        .glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 185, 209, 0.8), 0 0 20px rgba(0, 185, 209, 0.4);
+        }
+        .glow-magenta {
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+        }
+        .pixel-border {
+            box-shadow: 
+                0 -4px 0 0 #1b2628,
+                0 4px 0 0 #1b2628,
+                -4px 0 0 0 #1b2628,
+                4px 0 0 0 #1b2628;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display overflow-hidden select-none">
+<!-- CRT Visual Effects Layer -->
+<div class="fixed inset-0 crt-overlay z-50 pointer-events-none"></div>
+<div class="scanline"></div>
+<!-- Parallax Map Background -->
+<div class="fixed inset-0 z-0">
+<div class="absolute inset-0 bg-[#101818] opacity-90"></div>
+<!-- Simulated Map Layer 1 -->
+<div class="absolute inset-0 scale-110 opacity-30 blur-[2px] bg-center bg-cover" data-alt="Abstract dark topographical map texture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBO4rGpjKMMFvNz1AVksLJ-D7KnEfhap9yvCuzRWBREXCNpgHv3YoOs8A-in23fnp3mBZR2ehdMIbCHxasbkH--zUz_iRg8Rk1F0FFeCI0GkyhztfYmkQSbeUMRg53GNKh8w6aIoTlSsBfTNCEur-JyJDh_qFVx3grqNC_9hw7IOFCj2oFY7awEf6JSCOIswILe1rRoC44LGOm8ObbkNidcGqPq6BoCZbl0eT_yMcpnb4oWFgMftDYxyuR9Jnj8sRx0ihrIF4s0U5c');">
+</div>
+<!-- Map Grid Layer -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle, #00b9d1 1px, transparent 1px); background-size: 40px 40px;"></div>
+</div>
+<!-- Main Content Layout -->
+<div class="relative z-10 flex flex-col min-h-screen">
+<!-- Header / HUD -->
+<header class="flex items-center justify-between px-10 py-6">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 flex items-center justify-center bg-primary rounded">
+<span class="material-symbols-outlined text-background-dark font-bold">terminal</span>
+</div>
+<div class="flex flex-col">
+<h2 class="text-white text-lg font-bold leading-tight tracking-wider uppercase glow-cyan">Alex Rivera Studio</h2>
+<span class="text-[10px] text-primary/60 font-mono tracking-[0.2em]">S_LEVEL: 01-PROTOTYPE</span>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="hidden md:flex flex-col items-end justify-center px-4 border-r border-primary/20">
+<span class="text-[10px] text-primary tracking-widest">SYSTEM STATUS</span>
+<span class="text-xs text-white font-bold">OPERATIONAL</span>
+</div>
+<div class="flex gap-2">
+<button class="flex min-w-[100px] items-center justify-center rounded bg-primary text-background-dark text-[10px] font-black leading-normal tracking-widest px-3 h-8">
+                        VER 1.0.4
+                    </button>
+<button class="flex min-w-[100px] items-center justify-center rounded border border-primary/30 bg-primary/10 text-primary text-[10px] font-black leading-normal tracking-widest px-3 h-8">
+                        BUILD: SUCCESS
+                    </button>
+</div>
+</div>
+</header>
+<!-- Center Stage -->
+<main class="flex-1 flex flex-col items-center justify-center px-4 -mt-12">
+<!-- Title -->
+<div class="mb-12 text-center">
+<p class="text-secondary text-sm font-bold tracking-[0.5em] mb-2 glow-magenta">NEW WORLD DETECTED</p>
+<h1 class="text-white tracking-tighter text-6xl md:text-8xl font-black leading-[0.9] text-center max-w-4xl px-4 uppercase italic">
+                    WELCOME TO <br/>
+<span class="text-primary glow-cyan">ALEX'S</span> WORLD
+                </h1>
+</div>
+<!-- Loading & Action Area -->
+<div class="w-full max-w-md flex flex-col gap-8">
+<!-- Retro Progress Bar -->
+<div class="flex flex-col gap-3">
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<p class="text-primary text-[10px] font-bold tracking-[0.3em]">INITIALIZING SYSTEMS...</p>
+<p class="text-white/40 text-[9px] uppercase">Mapping nodes and sectors</p>
+</div>
+<p class="text-white text-xl font-black tracking-tighter italic">100%</p>
+</div>
+<!-- Segmented Bar -->
+<div class="h-6 w-full bg-white/5 p-1 rounded-sm flex gap-1">
+<div class="h-full flex-1 bg-primary shadow-[0_0_10px_rgba(0,185,209,0.5)]"></div>
+<div class="h-full flex-1 bg-primary shadow-[0_0_10px_rgba(0,185,209,0.5)]"></div>
+<div class="h-full flex-1 bg-primary shadow-[0_0_10px_rgba(0,185,209,0.5)]"></div>
+<div class="h-full flex-1 bg-primary shadow-[0_0_10px_rgba(0,185,209,0.5)]"></div>
+<div class="h-full flex-1 bg-primary shadow-[0_0_10px_rgba(0,185,209,0.5)]"></div>
+<div class="h-full flex-1 bg-primary shadow-[0_0_10px_rgba(0,185,209,0.5)]"></div>
+<div class="h-full flex-1 bg-primary shadow-[0_0_10px_rgba(0,185,209,0.5)]"></div>
+<div class="h-full flex-1 bg-primary shadow-[0_0_10px_rgba(0,185,209,0.5)]"></div>
+<div class="h-full flex-1 bg-primary shadow-[0_0_10px_rgba(0,185,209,0.5)]"></div>
+<div class="h-full flex-1 bg-primary shadow-[0_0_10px_rgba(0,185,209,0.5)]"></div>
+</div>
+<p class="text-secondary text-[10px] font-bold tracking-[0.2em] text-center mt-1">LINK ESTABLISHED. READY TO START.</p>
+</div>
+<!-- Enter Button (Press Start) -->
+<div class="flex justify-center group">
+<button class="relative group flex flex-col items-center gap-4 cursor-pointer">
+<!-- Decorative border -->
+<div class="absolute -inset-4 border border-primary/20 rounded-xl group-hover:border-primary/50 transition-all duration-500"></div>
+<div class="flex items-center justify-center px-16 py-5 bg-primary rounded-lg text-background-dark transition-transform active:scale-95 hover:bg-white duration-300 shadow-[0_0_30px_rgba(0,185,209,0.4)]">
+<span class="text-2xl font-black tracking-[0.2em] italic">ENTER</span>
+<span class="material-symbols-outlined ml-4 text-3xl font-bold">arrow_forward_ios</span>
+</div>
+<div class="flex items-center gap-2 opacity-60 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm text-primary">headphones</span>
+<span class="text-[9px] text-white tracking-widest font-bold uppercase">AUDIO RECOMMENDED</span>
+</div>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer Overlay -->
+<footer class="p-10 flex flex-col md:flex-row justify-between items-end md:items-center text-white/40 gap-6">
+<div class="flex gap-10">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-primary uppercase mb-1">Navigation</span>
+<span class="text-xs uppercase tracking-tighter">Keyboard/Mouse Enabled</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-primary uppercase mb-1">Location</span>
+<span class="text-xs uppercase tracking-tighter">Sector 7, Cyberspace</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold tracking-widest uppercase">© 2024 Alex Rivera Studio</p>
+<p class="text-[9px] opacity-50 uppercase mt-1 italic">Crafted with precision in the digital void</p>
+</div>
+</footer>
+<!-- Side Map Decals -->
+<div class="fixed right-10 top-1/2 -translate-y-1/2 flex flex-col gap-6 opacity-30 group-hover:opacity-60 transition-opacity">
+<div class="w-1 h-32 bg-gradient-to-b from-transparent via-primary to-transparent"></div>
+<div class="flex flex-col gap-2 items-center">
+<span class="material-symbols-outlined text-primary text-sm">my_location</span>
+<span class="material-symbols-outlined text-primary text-sm">explore</span>
+<span class="material-symbols-outlined text-primary text-sm">public</span>
+</div>
+<div class="w-1 h-32 bg-gradient-to-b from-transparent via-primary to-transparent"></div>
+</div>
+</div>
+<!-- Small UI Decals for Atmosphere -->
+<div class="fixed top-0 left-0 w-32 h-32 border-l-2 border-t-2 border-primary/20 m-4 pointer-events-none"></div>
+<div class="fixed top-0 right-0 w-32 h-32 border-r-2 border-t-2 border-primary/20 m-4 pointer-events-none"></div>
+<div class="fixed bottom-0 left-0 w-32 h-32 border-l-2 border-b-2 border-primary/20 m-4 pointer-events-none"></div>
+<div class="fixed bottom-0 right-0 w-32 h-32 border-r-2 border-b-2 border-primary/20 m-4 pointer-events-none"></div>
+</body></html>

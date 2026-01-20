@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Interactive Map Main View | Dev Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00b9d1",
+                        "background-light": "#f5f5f5",
+                        "background-dark": "#121212",
+                        "surface": "#1b2628",
+                        "border-color": "#27383a",
+                        "text-dim": "#9ab8bc"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .crt-overlay {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 118, 0.03));
+            background-size: 100% 3px, 3px 100%;
+            pointer-events: none;
+        }
+        .pixel-grid {
+            background-image: radial-gradient(circle, #27383a 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 185, 209, 0.4);
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 185, 209, 0.1);
+            position: absolute;
+            top: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary selection:text-black overflow-hidden h-screen">
+<!-- CRT Overlay -->
+<div class="fixed inset-0 crt-overlay z-50 pointer-events-none opacity-40"></div>
+<div class="relative flex flex-col h-full w-full">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-color bg-background-dark/80 backdrop-blur-md px-6 py-3 z-40">
+<div class="flex items-center gap-4 text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined text-3xl">terminal</span>
+</div>
+<div class="flex flex-col">
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] uppercase">PLAYER: ALEX_CODE</h2>
+<p class="text-[10px] text-primary font-mono tracking-widest">SYSTEM_VERSION: 2.0.4</p>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-text-dim hover:text-primary transition-colors text-xs font-bold tracking-widest flex items-center gap-2" href="#">
+<span class="size-1.5 rounded-full bg-primary/40"></span> DESK_ZONE
+                    </a>
+<a class="text-text-dim hover:text-primary transition-colors text-xs font-bold tracking-widest flex items-center gap-2" href="#">
+<span class="size-1.5 rounded-full bg-transparent border border-primary/40"></span> SHOWROOM_ZONE
+                    </a>
+<a class="text-text-dim hover:text-primary transition-colors text-xs font-bold tracking-widest flex items-center gap-2" href="#">
+<span class="size-1.5 rounded-full bg-transparent border border-primary/40"></span> RELAX_ZONE
+                    </a>
+</nav>
+<div class="h-8 w-px bg-border-color mx-2"></div>
+<button class="flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-background-dark text-xs font-bold tracking-[0.05em] uppercase hover:brightness-110 transition-all shadow-[0_0_15px_rgba(0,185,209,0.3)]">
+<span>Quick Menu (ESC)</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="Cyberpunk style pixel art avatar of a software engineer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBYzT_6g7ESPSQIitVxrdc4CMCBJ9U_UVYpw05rFIoNYe7HrKrUJOH4QJm4X8Y0-XN6tTHvazntj2VKd_D58QPvsrXNitua2srGYI7InlUmY2HItmf6BDdXImvxv3kRAKG7smND5QthnuEKpk2tsvTQZa17X5KWvo0FiBgxmpzHbDbFY1D3g5eaKDU88IzQcXPr9Rk915dRCGYeHeZTOwg2LfILubEF3IBAVBONNqvq9sn5UF6GDP8ZQs02kFSvUOeYtqSn2WmXXtQ");'></div>
+</div>
+</header>
+<!-- Main Game Map Container -->
+<main class="relative flex-1 bg-[#0a0f0f] overflow-hidden pixel-grid flex items-center justify-center">
+<!-- Map Layers -->
+<div class="relative w-[1200px] h-[800px] border-2 border-border-color bg-[#0d1415] shadow-2xl overflow-hidden rounded-xl">
+<!-- Room Decorations (Abstracted for demo) -->
+<!-- Desk Zone -->
+<div class="absolute top-20 left-20 w-64 h-64 border border-dashed border-primary/20 flex flex-col items-center justify-center bg-surface/30 group transition-all hover:bg-surface/50">
+<div class="absolute -top-8 left-0 text-primary font-bold text-xs tracking-widest flex items-center gap-2 uppercase">
+<span class="material-symbols-outlined text-sm">laptop_mac</span> Desk_Zone
+                    </div>
+<!-- Pixel Desktop Visual -->
+<div class="w-32 h-20 bg-surface border-2 border-primary/40 rounded-sm relative glow-cyan flex items-center justify-center cursor-pointer">
+<div class="w-24 h-12 bg-primary/10 flex flex-col gap-1 p-2">
+<div class="w-full h-1 bg-primary/40"></div>
+<div class="w-2/3 h-1 bg-primary/40"></div>
+<div class="w-4/5 h-1 bg-primary/40"></div>
+</div>
+</div>
+<div class="w-40 h-10 bg-surface/60 mt-4 rounded-full border border-border-color"></div>
+</div>
+<!-- Showroom Zone -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[300px] border border-dashed border-primary/20 flex flex-col items-center justify-center bg-surface/20 group">
+<div class="absolute -top-8 left-0 text-primary font-bold text-xs tracking-widest flex items-center gap-2 uppercase">
+<span class="material-symbols-outlined text-sm">gallery_thumbnail</span> Showroom_Zone
+                    </div>
+<div class="flex gap-4">
+<div class="w-24 h-40 bg-surface border-2 border-primary/30 rounded-lg shadow-inner flex flex-col items-center justify-end p-2 transition-transform hover:-translate-y-2">
+<div class="w-16 h-16 bg-primary/20 rounded-md mb-2"></div>
+<div class="w-full h-2 bg-primary/40"></div>
+</div>
+<div class="w-24 h-40 bg-surface border-2 border-primary/60 rounded-lg shadow-inner flex flex-col items-center justify-end p-2 glow-cyan transition-transform hover:-translate-y-2">
+<div class="w-16 h-16 bg-primary/40 rounded-md mb-2"></div>
+<div class="w-full h-2 bg-primary/60"></div>
+</div>
+<div class="w-24 h-40 bg-surface border-2 border-primary/30 rounded-lg shadow-inner flex flex-col items-center justify-end p-2 transition-transform hover:-translate-y-2">
+<div class="w-16 h-16 bg-primary/20 rounded-md mb-2"></div>
+<div class="w-full h-2 bg-primary/40"></div>
+</div>
+</div>
+</div>
+<!-- Relax Zone -->
+<div class="absolute bottom-20 right-20 w-72 h-48 border border-dashed border-primary/20 flex flex-col items-center justify-center bg-surface/30 group">
+<div class="absolute -top-8 right-0 text-primary font-bold text-xs tracking-widest flex items-center gap-2 uppercase">
+                        Relax_Zone <span class="material-symbols-outlined text-sm">sports_esports</span>
+</div>
+<div class="flex gap-8 items-center">
+<div class="w-32 h-20 bg-surface border-2 border-border-color rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-text-dim text-4xl">chair</span>
+</div>
+<div class="size-16 bg-surface border-2 border-primary/40 rounded-full flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-primary">coffee</span>
+</div>
+</div>
+</div>
+<!-- PLAYER CHARACTER -->
+<div class="absolute top-[45%] left-[25%] transition-all duration-300">
+<!-- Character Visual -->
+<div class="relative">
+<!-- Primary Color Trail effect -->
+<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-8 h-2 bg-primary/30 blur-sm rounded-full"></div>
+<!-- Sprite -->
+<div class="size-12 bg-primary rounded-sm border-2 border-white flex items-center justify-center relative overflow-hidden group-hover:scale-110 transition-transform">
+<div class="w-full h-full bg-gradient-to-t from-primary to-cyan-200"></div>
+<div class="absolute top-2 w-full h-3 bg-black/20"></div> <!-- Visor style -->
+</div>
+<!-- Interact Tooltip -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-primary px-3 py-1 rounded text-background-dark text-[10px] font-bold whitespace-nowrap shadow-lg glow-cyan">
+                            PRESS [E] TO INTERACT
+                        </div>
+</div>
+</div>
+</div>
+<!-- Mini Map Overlay -->
+<div class="absolute top-6 right-6 w-56 h-56 bg-background-dark/80 backdrop-blur-md border border-border-color rounded-xl p-3 shadow-2xl z-20">
+<div class="flex items-center justify-between mb-3 border-b border-border-color pb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">map</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Global_View</span>
+</div>
+<div class="text-[10px] text-text-dim font-mono">X:242 Y:591</div>
+</div>
+<div class="w-full h-32 bg-surface rounded relative overflow-hidden">
+<div class="absolute inset-0 opacity-20 pixel-grid"></div>
+<!-- Current Position Marker -->
+<div class="absolute top-1/2 left-[30%] size-2 bg-primary rounded-full glow-cyan"></div>
+<!-- Zone Markers -->
+<div class="absolute top-4 left-4 size-1.5 bg-text-dim rounded-full"></div>
+<div class="absolute bottom-4 right-4 size-1.5 bg-text-dim rounded-full"></div>
+<div class="absolute top-1/2 right-12 size-1.5 bg-text-dim rounded-full"></div>
+</div>
+<div class="mt-3 flex flex-col gap-1">
+<div class="flex items-center gap-2 px-2 py-1 rounded bg-primary/10">
+<span class="material-symbols-outlined text-primary text-xs" style="font-variation-settings: 'FILL' 1">laptop</span>
+<span class="text-[10px] font-medium">Desk Zone (Active)</span>
+</div>
+<div class="flex items-center gap-2 px-2 py-1">
+<span class="material-symbols-outlined text-text-dim text-xs">grid_view</span>
+<span class="text-[10px] font-medium text-text-dim">Showroom Zone</span>
+</div>
+</div>
+</div>
+<!-- HUD: Control Legend (Bottom Left) -->
+<div class="absolute bottom-6 left-6 flex flex-col gap-4 z-20">
+<div class="bg-background-dark/80 backdrop-blur-md border border-border-color rounded-xl p-4 flex flex-col gap-3">
+<div class="text-[10px] text-primary font-bold uppercase tracking-widest mb-1">Movement</div>
+<div class="grid grid-cols-3 gap-1 w-fit mx-auto">
+<div></div>
+<div class="size-8 border border-primary/60 rounded flex items-center justify-center text-xs font-bold bg-primary/10">W</div>
+<div></div>
+<div class="size-8 border border-primary/60 rounded flex items-center justify-center text-xs font-bold bg-primary/10">A</div>
+<div class="size-8 border border-primary/60 rounded flex items-center justify-center text-xs font-bold bg-primary/10">S</div>
+<div class="size-8 border border-primary/60 rounded flex items-center justify-center text-xs font-bold bg-primary/10">D</div>
+</div>
+<div class="h-px bg-border-color my-1"></div>
+<div class="flex items-center justify-between text-[10px] font-medium">
+<span class="text-text-dim uppercase">Interact</span>
+<span class="text-primary border border-primary/40 px-1.5 py-0.5 rounded ml-4 font-bold">E</span>
+</div>
+<div class="flex items-center justify-between text-[10px] font-medium">
+<span class="text-text-dim uppercase">Sprint</span>
+<span class="text-primary border border-primary/40 px-1.5 py-0.5 rounded ml-4 font-bold">SHIFT</span>
+</div>
+</div>
+</div>
+<!-- Bottom Action Bar (Optional but fits UI rules) -->
+<div class="absolute bottom-6 right-6 flex gap-2 z-20">
+<button class="size-12 bg-surface hover:bg-primary/20 border border-border-color rounded-lg flex items-center justify-center transition-all group">
+<span class="material-symbols-outlined text-text-dim group-hover:text-primary">settings</span>
+</button>
+<button class="size-12 bg-surface hover:bg-primary/20 border border-border-color rounded-lg flex items-center justify-center transition-all group">
+<span class="material-symbols-outlined text-text-dim group-hover:text-primary">help</span>
+</button>
+<button class="size-12 bg-primary/20 hover:bg-primary border border-primary/40 rounded-lg flex items-center justify-center transition-all group">
+<span class="material-symbols-outlined text-primary group-hover:text-background-dark">share</span>
+</button>
+</div>
+</main>
+<!-- Status Bar Footer -->
+<footer class="h-8 bg-background-dark border-t border-border-color px-6 flex items-center justify-between text-[10px] font-mono tracking-wider text-text-dim uppercase">
+<div class="flex items-center gap-6">
+<span class="flex items-center gap-2"><span class="size-1.5 bg-green-500 rounded-full animate-pulse"></span> SYSTEM ONLINE</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[12px]">sensors</span> PING: 12ms</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-primary">LOC: DESK_ZONE_INNER</span>
+<span>COORD: [42.122, -81.023]</span>
+</div>
+</footer>
+</div>
+</body></html>
